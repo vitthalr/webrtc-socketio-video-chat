@@ -1,0 +1,326 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.screen.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Welcome Screen */
+.welcome-box {
+    background: white;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.welcome-box h1 {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.welcome-box p {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.divider {
+    margin: 30px 0;
+    color: #999;
+    font-size: 14px;
+}
+
+.error-message {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-top: 15px;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.btn-primary:hover {
+    background: #5568d3;
+}
+
+.btn-secondary {
+    background: #f0f0f0;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.btn-secondary:hover {
+    background: #e0e0e0;
+}
+
+.btn-small {
+    padding: 8px 12px;
+    font-size: 12px;
+    width: auto;
+}
+
+/* Call Screen */
+#callScreen {
+    flex-direction: column;
+    background: #1a1a1a;
+    position: relative;
+}
+
+.video-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.video-box {
+    position: relative;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.video-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-label {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.local-video {
+    grid-column: 1;
+}
+
+.remote-video {
+    grid-column: 2;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .video-container {
+        grid-template-columns: 1fr;
+    }
+
+    .local-video {
+        position: absolute;
+        bottom: 100px;
+        right: 10px;
+        width: 120px;
+        height: 160px;
+        border-radius: 8px;
+    }
+
+    .remote-video {
+        grid-column: 1;
+    }
+}
+
+.call-info {
+    padding: 15px 20px;
+    background: #2a2a2a;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.call-id-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #3a3a3a;
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: white;
+}
+
+.call-id-box p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.call-id-box strong {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+}
+
+.controls {
+    padding: 20px;
+    background: #2a2a2a;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-control {
+    width: auto;
+    padding: 12px 20px;
+    background: #667eea;
+    color: white;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.btn-control:hover {
+    background: #5568d3;
+}
+
+.btn-control.inactive {
+    background: #888;
+}
+
+.btn-danger {
+    width: auto;
+    padding: 12px 20px;
+    background: #e74c3c;
+    color: white;
+    border-radius: 50px;
+    font-size: 14px;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+.call-status {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.call-status.connected {
+    color: #2ecc71;
+}
+
+.call-status.connecting {
+    color: #f39c12;
+}
+
+.call-status.error {
+    color: #e74c3c;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .welcome-box {
+        padding: 30px 20px;
+    }
+
+    .btn {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+
+    .call-info {
+        flex-wrap: wrap;
+    }
+
+    .controls {
+        flex-wrap: wrap;
+    }
+}

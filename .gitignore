@@ -1,0 +1,21 @@
+node_modules/
+.env
+.DS_Store
+*.log
+npm-debug.log
+
+# Build artifacts
+*.zip
+
+# Local deployment files (keep locally, don't push)
+deploy/
+deploy.sh
+quick-deploy.sh
+app.yaml
+web.config
+DEPLOYMENT.md
+DEPLOY_NOW.md
+
+# IDE/Tool configs
+.claude/
+.github/
