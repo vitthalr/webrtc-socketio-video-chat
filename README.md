@@ -2,6 +2,8 @@
 
 A peer-to-peer video chat application using WebRTC for video streaming and Socket.io for real-time signaling.
 
+![App Screenshot](assets/screenshot.png)
+
 ## Features
 
 - Multi-participant video calls (up to 6 users)
